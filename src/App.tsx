@@ -17,7 +17,6 @@ function App() {
 
   useEffect(() => {
     const apiUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
-
     axios
       .get(`${apiUrl}/visits`)
       .then((res) => {
