@@ -13,6 +13,17 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Mobile viewport optimization */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+
 a {
   font-weight: 500;
   color: #646cff;
@@ -28,6 +39,8 @@ body {
   place-items: center;
   min-width: 320px;
   min-height: 100vh;
+  padding: 0;
+  overflow-x: hidden;
 }
 
 h1 {
@@ -45,6 +58,8 @@ button {
   background-color: #1a1a1a;
   cursor: pointer;
   transition: border-color 0.25s;
+  min-height: 44px; /* Touch-friendly minimum size */
+  min-width: 44px;
 }
 button:hover {
   border-color: #646cff;
@@ -52,6 +67,47 @@ button:hover {
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* Mobile responsive typography */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+  
+  h1 {
+    font-size: 2.5em;
+  }
+  
+  body {
+    padding: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+  
+  h1 {
+    font-size: 2em;
+  }
+  
+  body {
+    padding: 0.25rem;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  button {
+    padding: 0.8em 1.4em;
+  }
+  
+  a {
+    padding: 0.5em;
+    margin: -0.5em;
+  }
 }
 
 @media (prefers-color-scheme: light) {
