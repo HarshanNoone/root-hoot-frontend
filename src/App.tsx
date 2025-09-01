@@ -12,19 +12,22 @@ interface Visit {
 }
 
 function App() {
+
   const [visits, setVisits] = useState<Visit[]>([]);
 
   useEffect(() => {
+    const apiUrl = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
+
     axios
-      .get("http://localhost:3000/visits")
+      .get(`${apiUrl}/visits`)
       .then((res) => {
         console.log("Full response:", res);
-        console.log("Visitors array:", res.data.data); // ✅ only the data array
+        console.log("Visitors array:", res.data.data);
         setVisits(res.data.data);
       })
       .catch((err) => console.error("Error fetching visits:", err));
   }, []);
-  
+
 
   return (
     <>
